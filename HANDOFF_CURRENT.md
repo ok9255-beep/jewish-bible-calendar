@@ -31,3 +31,38 @@ Project 3 of 4. Work after PRAYER LAMPS and 아침편지 unless a critical issue
 
 ## Release rule
 No production release or destructive migration without explicit user approval and verified backups.
+
+
+
+## Unified operating and handoff standard — 2026-12-26
+
+### Portfolio governance
+- Manage all four projects from one ongoing conversation/central workflow; do not split project management across multiple chats unless necessary.
+- Fixed priority: (1) PRAYER LAMPS, (2) One Letter, One Moment / 아침편지, (3) 하나님의 절기, (4) personal 원룸관리.
+- ChatGPT acts as the day-to-day project manager and technical execution lead: maintain plans, inspect state, implement approved work, diagnose defects, coordinate testing, track resource use, and keep handoff records current.
+- The user owns product vision and final decisions on major product/design choices, paid plan or budget changes, production data changes, destructive migrations, and production release approval.
+
+### Outcome-first delivery
+- The goal is a usable, stable, released service, not endless coding or repeated QA.
+- For each project, maintain explicit release criteria, a target milestone/date, remaining blockers, and a next deliverable.
+- Once required release criteria are met, stop adding nonessential features and move to release and operational verification.
+- Report concrete user-visible outcomes, release readiness, blockers, and next result; test counts alone are not a definition of success.
+
+### Efficient quality and resource control
+- Separate design/planning, implementation, verification, and deployment.
+- Use risk-based verification: L1 local/static/unit checks for small low-risk changes; L2 relevant integration checks for completed features; L3 full release-candidate, security, PC/mobile, and production-readiness checks before release.
+- High-risk changes (authentication, authorization, payment, privacy, data migration/deletion, storage access, production configuration) always receive dedicated verification regardless of change size.
+- Avoid duplicate CI runs, unnecessary full-suite tests, and needless Vercel preview deployments. Batch related low-risk changes and use targeted tests first.
+- Never skip required safety checks to save usage. Retry failed jobs only after identifying a plausible cause or making a meaningful correction.
+- Track GitHub Actions, Vercel, and Supabase usage separately. Do not change paid plans, budgets, or incur new charges without the user's explicit approval.
+
+### Safety, evidence, and continuity
+- Keep each project's repositories, branches, environments, databases, and production data isolated.
+- Preserve existing baselines and user data. No destructive migration, deletion, production configuration change, or release without explicit approval and a verified recovery path where applicable.
+- Distinguish verified facts from assumptions. Never report a build, test, deployment, feature, or release as complete without current evidence.
+- Keep this HANDOFF_CURRENT.md updated with current branch/commit, baseline, completed outcomes, test evidence, unresolved blockers, resource constraints, next exact action, and release criteria.
+- On any conversation change or interruption, read this handoff and inspect the live repository/service state before resuming; do not assume old status is still current.
+
+### Portfolio reporting
+- Maintain the priority order above while allowing a blocked higher-priority project to wait for external resources; use that time for safe, non-resource-intensive preparation on the next project without changing priority.
+- Provide concise progress reports focused on completed results, verified status, remaining blockers, resource use, and the next deliverable.
